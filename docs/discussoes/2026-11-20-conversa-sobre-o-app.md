@@ -72,6 +72,11 @@ com chocolate, temáticos, o "buquê grande" e o tempo dos adicionais. As pergun
 
 ## Pendente
 
-- Completar a tabela de tempos com a Bruna.
-- Histórico de demanda (média de buquês por dia, ex.: sábados dos últimos 6 meses) com o Edson,
-  para a capacidade inicial.
+> **Virou ponteiro em 2026-11-30.** As duas pendências desta conversa são **perguntas para a
+> loja**, e perguntas moram em [`perguntas-de-negocio.md`](../perguntas-de-negocio.md), com status e
+> resposta datada:
+>
+> - completar a tabela de tempos com a Bruna → **pergunta 2** (e as 1, 3 a 8, que a detalham);
+> - histórico de demanda com o Edson, para a capacidade inicial → **pergunta 9**.
+>
+> Mantê-las aqui também criaria a terceira cópia da mesma verdade.
