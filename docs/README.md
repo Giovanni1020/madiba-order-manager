@@ -18,6 +18,7 @@
 | [feedback-mockup-fase1.md](feedback-mockup-fase1.md) | **Fase 1**: veredito do feedback do mockup, o que ele fechou e o que abriu (inclui o estado `em fila`, pendente de ADR). |
 | [contexto-herdado.md](contexto-herdado.md) | O negócio (Madiba Garden), o projeto irmão, e o que este projeto herda ou não. |
 | [modelo-de-pedido.md](modelo-de-pedido.md) | O formato com que o pedido nasce hoje no catálogo (tipos, centavos, adicionais) e as consequências disso aqui. |
+| [discussoes/](discussoes/) | Registros de conversas com a loja: o que foi decidido e o insumo recebido. Começa em [2026-11-20](discussoes/2026-11-20-conversa-sobre-o-app.md). |
 | [branches-e-deploy.md](branches-e-deploy.md) | Estratégia de branches (feature → `main` → `production`) e a regra: **produção só com permissão humana.** |
 | [github-projects.md](github-projects.md) | Quadro do GitHub Projects (no lugar do Trello): configuração, fluxo de uma tarefa e padrão de issue (tipos, corpo, critérios de aceite). |
 
