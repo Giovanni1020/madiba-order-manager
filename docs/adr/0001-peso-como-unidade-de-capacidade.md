@@ -3,6 +3,10 @@
 - **Status:** Aceito — 2026-11-22
 - **Contexto do projeto:** app interno de acompanhamento de pedidos de buquê, **sem código
   ainda**. Stack e persistência pendentes — **nada neste ADR depende delas.**
+- **Revisões:** 2026-12-05: **D5** ganha a forma concreta da capacidade da hora — preset de um
+  número por hora, ajuste nos dois sentidos e horas de produção configuráveis por dia (itens 5 e 11
+  de [`decisoes-pendentes.md`](../decisoes-pendentes.md), PR #9). **D1 não muda:** a unidade
+  continua sendo a que a loja pratica (item 1).
 
 ## Contexto
 
@@ -47,6 +51,22 @@ diferentes: **peso é medida da realidade** (quanto custa montar aquilo) e **cap
 decisão de gestão** (quanto a equipe se compromete a produzir naquela hora). Quando a equipe
 adianta o serviço e sobra tempo, o gerente **expande a capacidade** daquela hora para caber
 mais alguns buquês. A tabela de pesos não é tocada nessa operação.
+
+A forma concreta dessa capacidade (revisão de 2026-12-05):
+
+- **É um preset: um número por hora, decidido pela gestão.** Nunca derivado de folha de ponto nem
+  de produtividade por pessoa. O **nome** do preset pode citar gente ("Bruna + Edson", "só a
+  Bruna", "pico"); o app grava **só o número**, e diferença de experiência entra **no número**.
+  Derivar capacidade de pessoas transformaria uma decisão de gestão em cálculo sobre gente, que é
+  exatamente o que este D5 separa.
+- **É uma operação só, "ajustar a capacidade da hora", e vale nos dois sentidos.** Reduzir não é
+  operação diferente de expandir. Quando o novo valor fica **abaixo do que já está comprometido**,
+  a tela mostra **quais pedidos deixaram de caber** e **o admin move** — o app não move sozinho
+  (mover muda o prazo, e isso conversa com o [ADR-0002](0002-fila-por-prazo-e-orcamento.md) D1).
+- **Aplicar um preset no meio do dia só altera horas que ainda não passaram.** Hora vencida não se
+  reescreve, pelo mesmo motivo do [ADR-0002](0002-fila-por-prazo-e-orcamento.md) D3.
+- **As horas de produção são configuráveis por dia** e podem começar **antes** da abertura da loja
+  (8h em alguns dias). Isso é o mesmo preset, não uma exceção.
 
 **D6 — O limite é "soft": avisa, nunca bloqueia.** Aproximando do limite, aviso; passando do
 limite, **aviso forte** — e o pedido entra. Razão: a loja legitimamente aceita pedido acima do

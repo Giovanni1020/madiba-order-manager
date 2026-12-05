@@ -47,7 +47,9 @@ git checkout main             # working tree volta sempre para a main
 
 ## Deploy
 
-**A definir** quando a stack for decidida (vira ADR). O que já está fixado é a *regra* acima,
+**A definir** quando a stack for decidida (vira o **ADR-0011**, já reservado — ver
+[`adr/README.md`](adr/README.md) e o item 13 de
+[`decisoes-pendentes.md`](decisoes-pendentes.md)). O que já está fixado é a *regra* acima,
 independente de plataforma. No catálogo a hospedagem é Vercel, com
 **Production Branch = `production`**; se a escolha aqui for a mesma, repetir essa
 configuração e **voltar o working tree para `main`** após publicar.

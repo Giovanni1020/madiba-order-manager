@@ -53,5 +53,5 @@ ADR novo parte do modelo [`adr/0000-template.md`](adr/0000-template.md). Como um
 
 - Toda decisão de arquitetura nova → um **ADR numerado** em `adr/`.
 - Este índice é **mantido atualizado** sempre que um doc é criado ou muda de propósito.
-- **Toda mudança nasce numa branch** (`feat/…`, `fix/…`, `docs/…`) → PR para `main`.
+- **Toda mudança nasce numa branch** (`feat/…`, `fix/…`, `chore/…`, `docs/…`) → PR para `main`.
 - **`production` só com permissão humana explícita** (ver [branches-e-deploy.md](branches-e-deploy.md)).

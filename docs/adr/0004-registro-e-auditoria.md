@@ -3,6 +3,10 @@
 - **Status:** Aceito — 2026-11-22
 - **Contexto do projeto:** requisito original do projeto ("log de alterações/adições").
   Independente de stack.
+- **Revisões:** 2026-12-05: **D1/D2** fixam que o evento guarda semântica e **nunca dado pessoal**;
+  **D5** detalha o evento de capacidade e acrescenta o rollback de estado; **D6** fecha a retenção
+  em 7 dias por **varredura de idade** (itens 15 e 38 de
+  [`decisoes-pendentes.md`](../decisoes-pendentes.md), PR #9).
 
 ## Contexto
 
@@ -28,6 +32,12 @@ domínio) + `payload` + ator + timestamp. Razão: o log vai ser **lido por uma p
 uma coluna torna o histórico antigo ilegível. O texto é renderizado na leitura, a partir do
 tipo.
 
+**O evento guarda semântica, não dado pessoal** (revisão de 2026-12-05, item 15): grava-se
+*"alterou o endereço"*, **sem o endereço**. Isso não é só economia de espaço — é o que mantém o
+"nunca `UPDATE`, nunca `DELETE`" de D1 **literalmente verdadeiro** quando a retenção de D6 entra
+em ação: anonimizar o pedido é `UPDATE` em `pedidos`, que D1 não governa. Se o dado pessoal
+estivesse copiado no payload, apagar o dado exigiria tocar o log, e aí o append-only cairia.
+
 **D3 — Rótulos vão em snapshot no payload.** Se o log diz *"removeu o adicional Balão
 Coração"* e esse adicional for descontinuado depois, a entrada continua fazendo sentido.
 Referência pura pelo id não sobrevive à evolução do catálogo.
@@ -41,14 +51,34 @@ mesma fase que a de pedidos, não depois.
 - **pedido** — criação, cada alteração de campo, cada transição de estado
   ([ADR-0003](0003-estados-do-pedido-em-eixos.md)), override manual de peso
   ([ADR-0001](0001-peso-como-unidade-de-capacidade.md) D4);
-- **capacidade da hora** — quem expandiu, quando, de quanto, para qual hora
-  ([ADR-0001](0001-peso-como-unidade-de-capacidade.md) D5);
+- **capacidade da hora** — quem ajustou, quando, para qual hora, **o preset aplicado e os valores
+  resultantes** (não só o nome do preset)
+  ([ADR-0001](0001-peso-como-unidade-de-capacidade.md) D5; revisão de 2026-12-05);
+- **rollback de estado** — **evento próprio**, não a ausência do evento anterior
+  ([ADR-0003](0003-estados-do-pedido-em-eixos.md) D7; revisão de 2026-12-05). O evento de
+  **cancelamento** grava o **estado de origem**, que é o que permite voltar um cancelamento sem
+  reconstruir estado lendo o log ([ADR-0003](0003-estados-do-pedido-em-eixos.md) D7, ponto 6);
 - **usuários e papéis** — criação, mudança de papel, desativação.
 
 **D6 — O log tem tela dentro do app.** Log sem leitor é custo de disco. **Admin vê o
 histórico completo**; funcionário vê uma **janela recente** (da ordem de últimos dias /
-semana). O recorte exato e a retenção estão **em aberto, pendentes de orientação jurídica** —
-ver [`escopo-v1.md`](../escopo-v1.md).
+semana). O **recorte por papel** entra na matriz de permissões (item 14 de
+[`decisoes-pendentes.md`](../decisoes-pendentes.md)).
+
+**A retenção está decidida** (revisão de 2026-12-05, item 15):
+
+- **apaga-se só o dado pessoal** — nome, telefone, endereço e mensagem do cartão — **7 dias** após
+  `entregue`, `retirado` ou `cancelado`. O prazo fica **em configuração**, não como constante;
+- **o esqueleto operacional fica**: código, peso, janela, timestamps e transições. É o que permite
+  medir o modelo de peso depois, e nada disso identifica uma pessoa;
+- **a exclusão é varredura por idade** (terminal há ≥ 7 dias), **nunca um timer armado no
+  clique**. Com timer, um misclick às 18h arma o relógio no pedido errado, e o rollback da janela
+  ([ADR-0003](0003-estados-do-pedido-em-eixos.md) D7) **não o desarma**. Com varredura, a janela de
+  15 minutos é inofensiva.
+
+O que **segue pendente de orientação jurídica** é a visibilidade por papel e o enquadramento em si
+— ver [`escopo-v1.md`](../escopo-v1.md#nota-sobre-lgpd). **Pedido que nunca chega a estado
+terminal** não é alcançado por esta regra e precisa de corte próprio: item 39.
 
 ## Consequências
 
