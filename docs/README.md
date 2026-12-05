@@ -6,8 +6,9 @@
 > **Status:** Fase 0 (decisões) **concluída** em 2026-11-22 — ADRs 0001–0010 e
 > [escopo-v1.md](escopo-v1.md) fechados. **Sem código de aplicação ainda**; o repositório
 > (<https://github.com/Giovanni1020/madiba-order-manager>) tem só a documentação.
-> Próximo passo: **Fase 1 — mockup das telas**. Stack e persistência seguem **em aberto**
-> (futuro ADR-0011).
+> **Fase 1 (mockup) em andamento:** mockup navegável publicado em 2026-11-24, primeira rodada
+> de feedback registrada em [feedback-mockup-fase1.md](feedback-mockup-fase1.md).
+> Stack e persistência seguem **em aberto** (futuro ADR-0011).
 
 ## Índice
 
@@ -15,13 +16,19 @@
 |---|---|
 | [como-trabalhamos.md](como-trabalhamos.md) | Papel do Claude + dinâmica de trabalho (Grill Me, PT-BR, economia de contexto, governança). **Leia antes de pedir código.** |
 | [escopo-v1.md](escopo-v1.md) | **Escopo da v1**: objetivo, critério, o que está dentro/fora, as 6 fases, prazo declarado e o que segue em aberto. |
+| [feedback-mockup-fase1.md](feedback-mockup-fase1.md) | **Fase 1**: veredito do feedback do mockup, o que ele fechou e o que abriu (inclui o estado `em fila`, pendente de ADR). |
+| [perguntas-de-negocio.md](perguntas-de-negocio.md) | Perguntas para a Bruna e o Edson cuja resposta muda o app, com status e resposta datada. |
 | [contexto-herdado.md](contexto-herdado.md) | O negócio (Madiba Garden), o projeto irmão, e o que este projeto herda ou não. |
 | [decisoes-pendentes.md](decisoes-pendentes.md) | Lista única do que falta o Giovanni decidir, com opções e recomendação, agrupada pela fase que cada item trava. |
 | [modelo-de-pedido.md](modelo-de-pedido.md) | O formato com que o pedido nasce hoje no catálogo (tipos, centavos, adicionais) e as consequências disso aqui. |
+| [discussoes/](discussoes/) | Registros de conversas com a loja: o que foi decidido e o insumo recebido. Começa em [2026-11-20](discussoes/2026-11-20-conversa-sobre-o-app.md). |
 | [branches-e-deploy.md](branches-e-deploy.md) | Estratégia de branches (feature → `main` → `production`) e a regra: **produção só com permissão humana.** |
-| [trello-padrao.md](trello-padrao.md) | Padrão de card do Trello (tipos, estrutura da descrição, checklist de aceite). |
+| [github-projects.md](github-projects.md) | Quadro do GitHub Projects (no lugar do Trello): configuração, fluxo de uma tarefa e padrão de issue (tipos, corpo, critérios de aceite). |
 
 ## ADRs
+
+ADR novo parte do modelo [`adr/0000-template.md`](adr/0000-template.md). Como um ADR aceito muda
+(editar no lugar ou substituir) está em [`adr/README.md`](adr/README.md#como-um-adr-muda).
 
 | ADR | Decisão |
 |---|---|
