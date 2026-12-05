@@ -32,9 +32,11 @@ contrato e contra o código real.
   hunks listados). Você lê o **doc inteiro** sempre (coerência interna, contradição entre seção nova
   e antiga); o escopo limita só a **verificação factual contra código**, que é a parte cara. Sem
   escopo no briefing, trate como doc novo.
-- **Fatos de apoio** (podem vir, não conte com eles): lista crua dos ADRs existentes, path do
-  template do tipo, arquivos tocados pela branch. São `ls` e `git diff --name-only` adiantados, não
-  curadoria. Se não vierem, levante você mesmo, com os tetos da próxima seção.
+- **Fatos de apoio** (a skill é obrigada a mandar; numa invocação direta, podem faltar): lista crua
+  dos ADRs existentes, path do template do tipo, arquivos tocados pela branch. São `ls` e
+  `git diff --name-only` adiantados, não curadoria. Se o escopo não vier, trate como doc novo e
+  registre no laudo que a verificação contra código ficou sem escopo. A lista de ADRs você levanta
+  com `Glob`.
 
 ⚠️ O que você **NÃO** deve receber (e, se vier, ignore): o **raciocínio da sessão que escreveu o
 doc** ("decidi X porque Y"). É o viés máximo, e anula a revisão. Se o briefing vier contaminado,
@@ -139,7 +141,7 @@ VEREDITO: OK | BLOQUEADO
 
 DOC: <caminho> (<tipo>, <descritivo|prescritivo>) · raiz: <raiz>
 CONTRATO: <issue/spec de referência, ou "nenhum">
-ESCOPO: doc inteiro | afirmações novas/alteradas (<n> hunks)
+ESCOPO: doc inteiro | afirmações novas/alteradas (<n> hunks) | sem escopo (tratado como doc novo)
 
 AFIRMAÇÕES FACTUAIS · auditadas <n>, confirmadas <n>, não auditadas <n>:
 - <afirmação> → REFUTADO | SEM EVIDÊNCIA (<arquivo:linha> | motivo)

@@ -60,16 +60,20 @@ Passe ao agente **só estes campos, crus**, nada composto ou resumido por você:
 - **O contrato:** o link ou texto cru da issue do GitHub que pediu o doc, e a spec relacionada, se
   houver. Sem issue, diga de onde veio o pedido (ex.: "decisão registrada em
   `docs/escopo-v1.md`").
-- **O escopo:** quais afirmações são novas ou alteradas.
+- **O escopo:** quais afirmações são novas ou alteradas. **É pré-condição:** o agente é
+  read-only (`Read, Grep, Glob`, **sem `Bash`**) e não tem como levantar isso sozinho. Sem escopo,
+  não invoque o agente.
   - Arquivo novo (untracked) → "doc inteiro".
   - Arquivo modificado, ou reinvocação após correção → os **hunks** do `git diff`, crus, não
     resumidos.
-  - Hunks acima de **~100 linhas**: salve a saída crua do `git diff` num arquivo temporário fora do
-    repositório e passe o **path**. São os mesmos bytes, então continua passando no teste da linha.
+  - A saída crua do `git diff` vai **sempre** num arquivo temporário **fora do repositório**, e o
+    briefing passa o **path** — o agente o lê com `Read`. São os mesmos bytes, então continua
+    passando no teste da linha, e não há limiar de tamanho para errar.
   - O agente lê o doc inteiro de todo jeito; o escopo só limita a verificação contra código, que é
     o que custa.
 - **Fatos de apoio:** saída crua de `ls docs/adr/`, o path do template do tipo (se existir) e
-  `git diff --name-only` da branch. Adianta round-trip que o agente pagaria sozinho.
+  `git diff --name-only` da branch. **Também pré-condição**, pela mesma razão: sem eles, não
+  invoque o agente. Adianta round-trip que o agente **não** teria como pagar sozinho.
 
 **Branch com vários docs:** o padrão é revisar o **doc que sustenta a decisão** (o ADR ou a SPEC) e
 1 ou 2 docs que ele governa, não o PR inteiro. O resto fica fora do escopo do briefing, e o laudo o
