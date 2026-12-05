@@ -22,6 +22,6 @@ Toda decisão de arquitetura nova vira um ADR numerado em `docs/adr/`, e o índi
 ## Projeto irmão
 
 Este repo é o **gerenciador de pedidos** da mesma loja atendida pelo
-**Madiba Gift Catalog** (`C:\Users\filip\OneDrive\Área de Trabalho\gift-catalog`,
-<https://github.com/Giovanni1020/madiba-gift-catalog>). O catálogo é a **origem** dos
+**Madiba Gift Catalog** (<https://github.com/Giovanni1020/madiba-gift-catalog>, clonado
+localmente ao lado deste repo — o caminho varia por máquina). O catálogo é a **origem** dos
 pedidos; este projeto é o **consumo** deles. Ver `docs/contexto-herdado.md`.

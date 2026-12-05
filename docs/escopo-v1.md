@@ -31,6 +31,7 @@ não refletir a prática, é melhor saber em duas semanas que em três meses.
 | Login invite-only, contas criadas por admin | [ADR-0009](adr/0009-autorizacao-em-ponto-unico.md) |
 | Três papéis — Administrador, Produtor, Visualizador —, com `pode()` verificado no servidor | [ADR-0009](adr/0009-autorizacao-em-ponto-unico.md) + [conversa de 2026-11-20](discussoes/2026-11-20-conversa-sobre-o-app.md) |
 | Cadastro manual de pedido de buquê | [ADR-0007](adr/0007-dominio-puro-e-porta-de-ingestao.md) |
+| Busca de pedido por **nome da cliente** e por **final do telefone** | [decisoes-pendentes.md](decisoes-pendentes.md) item 36 (acrescentado em 2026-12-05: é como a loja acha um pedido — [ADR-0005](adr/0005-identidade-do-pedido.md) D2) |
 | Preço e peso congelados no pedido | [ADR-0006](adr/0006-congelamento-de-preco-e-peso.md) |
 | Código humano `DDMM-NN` + UUID interno | [ADR-0005](adr/0005-identidade-do-pedido.md) |
 | Máquina de estados com 7 estados (bifurca em retirada × entrega) + eixo de pagamento manual + flag de atenção | [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) |
@@ -91,7 +92,7 @@ não refletir a prática, é melhor saber em duas semanas que em três meses.
 ### Prazo declarado
 
 O alvo é **menos de 5 dias** para a Fase 1 (mockup). O v1 completo nesse mesmo prazo é
-**tensão aberta** — a lista de "Dentro do v1" tem doze itens, dois deles (capacidade e
+**tensão aberta** — a lista de "Dentro do v1" tem treze itens, dois deles (capacidade e
 auditoria) com lógica própria. A aferição honesta do prazo do v1 só é possível **depois** do
 mockup, quando as telas estiverem definidas.
 

@@ -5,6 +5,9 @@
   variantes de preço absoluto (ADR-0005 do catálogo) e promoções com `expiresAt` (ADR-0006 do
   catálogo). Peso vem de tabela por montagem
   ([ADR-0001](0001-peso-como-unidade-de-capacidade.md) D3).
+- **Revisões:** 2026-12-05: **D1** diz o que acontece com item acrescentado numa edição; a
+  consequência que falava em "duas colunas" passa a dizer o que D1 copia de verdade (item 18 de
+  [`decisoes-pendentes.md`](../decisoes-pendentes.md), PR #9).
 
 ## Contexto
 
@@ -31,6 +34,13 @@ Vale separar duas preocupações que parecem a mesma:
   inteiros;
 - **peso** de cada item e o **peso total**, em inteiro.
 
+**Item acrescentado numa edição congela quando entra** (revisão de 2026-12-05, item 18). O pedido
+pode ser editado depois de registrado — cartão, bombons pedidos depois
+([ADR-0009](0009-autorizacao-em-ponto-unico.md) D5) — e o item novo copia preço e peso **do
+momento em que é acrescentado**, enquanto **o resto do pedido mantém os valores originais**. O que
+já foi pago não é recobrado a valor novo. Recongelar o pedido inteiro na edição seria exatamente a
+**reescrita do passado** que este ADR existe para impedir.
+
 **D2 — Referência ao produto continua existindo**, para saber *o que* foi vendido. Ela não é
 usada para **recalcular** preço nem peso de pedido já registrado.
 
@@ -44,6 +54,7 @@ usada para **recalcular** preço nem peso de pedido já registrado.
   ter resposta diferente a cada revisão de tabela.
 - Divergência entre um pedido antigo e o catálogo atual é **correta, não bug**. Qualquer tela
   que compare os dois precisa dizer qual é qual.
-- Custo: duas colunas copiadas na inserção. Zero manutenção depois.
+- Custo: os **quatro valores de D1** copiados na inserção — preço e peso por item, mais os dois
+  totais. Zero manutenção depois.
 - Relatório de faturamento e de capacidade passam a ser deriváveis **só dos pedidos**, sem
   depender do estado atual das tabelas.

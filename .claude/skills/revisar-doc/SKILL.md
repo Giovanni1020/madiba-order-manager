@@ -13,7 +13,9 @@ Você orquestra a revisão fria de um documento. O **julgamento** é do agente
 **uma vez** e apresentar o laudo. Sem loop, sem correção automática.
 
 `$ARGUMENTS` = o caminho do doc a revisar (ou o arquivo + a branch). Vazio = o doc criado ou
-alterado nesta sessão.
+alterado nesta sessão. Se a sessão alterou **mais de um** doc, não escolha por conta: liste os
+candidatos e **pergunte qual**. O passe é um doc por invocação — juntar dois dilui o escopo e o
+veredito deixa de dizer a qual doc ele se aplica.
 
 ## Onde roda
 
@@ -109,7 +111,11 @@ Invoque o agente `revisor-artefato` com o briefing da seção 1. Ele devolve o l
 - **Ofereça persistir o laudo**, porque ele morre no transcript se ninguém salvar:
   - comentário no PR, quando o alvo é um PR, **com confirmação antes de postar**;
   - e/ou um arquivo local `.claude/laudo-YYYY-MM-DD-<alvo>-<sha>.local.md`. O SHA vai no nome
-    porque o laudo vale para **aquela** versão do doc.
+    porque o laudo vale para **aquela** versão do doc. É o `git hash-object <doc>` curto, e serve
+    como **impressão digital**, não como objeto recuperável: sem `-w` o blob não entra no banco de
+    objetos, então `git cat-file` nele falha. Ele responde "o doc mudou desde o laudo?", não
+    "me devolva o doc que foi julgado". Para ter as duas coisas, comite o doc antes de revisar e
+    use o SHA do commit.
   - **Nunca** em `docs/`: laudo é veredito datado, não verdade do projeto.
 - Se criou worktree no passo 0, **remova** agora.
 - **Você não corrige nada sozinho e não reroda.** A pessoa decide:

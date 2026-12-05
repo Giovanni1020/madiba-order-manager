@@ -498,7 +498,8 @@ _Recomendação:_ lista curta de motivos mais "outro" com texto; o motivo entra 
 nome só, "precisa de atenção".
 
 _Resposta (Giovanni, 2026-11-30):_ **aceita a recomendação acima, sem discussão** — **lista curta de motivos + "outro"**,
-e **um nome só** para o conceito: "precisa de atenção".
+e **um nome só** para o conceito: "precisa de atenção". **Aplicado em 2026-12-05** no ADR-0003 D1,
+que ainda dizia `precisa de intervenção` — a divergência que este item existia para fechar.
 
 **24. ✅ A alteração e o evento do log são gravados juntos? Em quais entidades vale o `version`?**
 
@@ -629,9 +630,10 @@ _Resposta:_
 
 **38. ✅ Rollback de estado: existe? com que janela? vale saindo de terminal?**
 
-_Onde:_ [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) D2 e D6,
-[ADR-0004](adr/0004-registro-e-auditoria.md) D1, [ADR-0009](adr/0009-autorizacao-em-ponto-unico.md)
-D2/D5. Nasceu do item 18.
+_Onde:_ virou o **D7** do [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md), criado por esta
+decisão (antes estava pendurado no D2), e toca o D2 e o D6 do mesmo ADR,
+[ADR-0004](adr/0004-registro-e-auditoria.md) D1/D5 e
+[ADR-0009](adr/0009-autorizacao-em-ponto-unico.md) D2/D5. Nasceu do item 18.
 
 _O problema:_ misclick ao avançar estado é fácil com qualquer UI — no botão, ou clicando no pedido
 errado e dando "próximo" sem conferir. Sem rollback, todo erro desses chama um admin.
@@ -662,6 +664,23 @@ O desenho que decorre disso:
    quando o antigo já circulou, é pior que uma janela de minutos.
 8. **A exclusão do dado pessoal é varredura por idade, nunca timer** (item 15). Com timer, um
    misclick às 18h arma o relógio no pedido errado e o rollback não o desarma.
+
+**Ponto que faltava, fechado em 2026-12-05.** A revisão fria do ADR-0003 perguntou o que os oito
+pontos acima não respondiam: **voltando de `cancelado`, o pedido volta para qual estado?** Nas
+transições lineares, para o anterior; mas `cancelado` é alcançável de **qualquer** estado antes de
+`entregue`/`retirado`, e o único campo que o ponto 2 cria é `estadoDesde`, que é um **instante**,
+não um estado.
+
+9. **O evento de cancelamento grava o estado de origem**, e ao voltar um cancelamento a tela
+   **pede a confirmação do estado de destino**, já pré-selecionado com a origem gravada
+   (Giovanni, 2026-12-05). As duas metades são por razões diferentes: a **origem gravada** evita
+   reconstruir estado lendo o log, que é a consulta por linha que o ponto 2 existe para não
+   pagar; a **seleção manual** existe porque quem cancelou por engano pode querer o pedido de
+   volta em **outro** ponto do fluxo, e porque sair de terminal já passa por tela de confirmação
+   de todo jeito (item 40). A seleção obedece o ADR-0003 D2 e D6: só estados válidos são
+   escolhíveis, e transição inválida falha no domínio. **Consequência para a matriz** (item 14): a
+   linha "voltar estado dentro da janela" passa a incluir **escolher o destino** quando a origem
+   é um cancelamento.
 
 **39. ⏳ Pedido parado em `recebido`: a atenção vira automática?**
 
@@ -858,6 +877,20 @@ Nenhum muda decisão; ficaram de fora para não mexer nos ADRs sem o Giovanni ve
 - `CLAUDE.md` e `contexto-herdado.md` apontam o catálogo por um caminho do Windows de uma máquina
   específica, que não vale para outra pessoa.
 
-_Resposta (Giovanni, 2026-11-30):_ **aceita a recomendação acima, sem discussão** — os ajustes de texto valem. A
-**aplicação** deles não está neste PR: vai no PR de revisão dos ADRs, junto com as outras edições que
-esta rodada obriga.
+_Resposta (Giovanni, 2026-11-30):_ **aceita a recomendação acima, sem discussão** — os ajustes de
+texto valem.
+
+**Aplicados em 2026-12-05**, no PR de revisão dos ADRs: o ADR-0007 passou a citar *Fora de escopo*
+(a seção "Futuro" nunca existiu); o ADR-0006 diz os **quatro valores** que o D1 copia, não "duas
+colunas"; o exemplo de ordenação do ADR-0005 passou a ser `0212` antes de `1501`, que é o caso
+real; o link jurídico do ADR-0009 ganhou âncora; o `branches-e-deploy.md` passou a dizer
+**ADR-0011**; o `docs/README.md` ganhou o prefixo `chore/` que faltava; e o `CLAUDE.md` e o
+`contexto-herdado.md` deixaram de apontar o catálogo por um caminho de uma máquina específica.
+
+**Um bullet ficou de fora, e precisa de decisão sua:** *preencher as alternativas no Contexto dos
+ADRs 0001, 0002, 0007, 0008, 0009 e 0010*. Esse bullet é pergunta ("agora ou só nos próximos?") e
+não tinha recomendação para aceitar. **Recomendação:** **só nos próximos.** Escrever hoje as
+alternativas que foram pesadas em 22/11 é reconstruir deliberação de memória, um mês depois, e o
+resultado tem a forma do template sem ser o registro do que aconteceu — é pior que a ausência,
+porque mente com cara de rigor. Os ADRs **0003**, **0004**, **0005** e **0006** já trazem as
+alternativas porque elas foram escritas na hora. O template vale **do ADR-0012 em diante**.

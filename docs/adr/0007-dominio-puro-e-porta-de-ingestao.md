@@ -3,6 +3,9 @@
 - **Status:** Aceito — 2026-11-22
 - **Contexto do projeto:** o requisito original pede "lógica re-utilizável para quando o site
   virar full e-commerce". Independente de stack — é justamente o ponto.
+- **Revisões:** 2026-12-05: **D2** corrige as assinaturas de viabilidade e de classificação de
+  tempo; **D4** fixa a chave de idempotência; **D6** passa a citar a seção que existe no escopo
+  (itens 4, 25, 27 e 33 de [`decisoes-pendentes.md`](../decisoes-pendentes.md), PR #9).
 
 ## Contexto
 
@@ -29,10 +32,25 @@ sistema; o núcleo nunca adivinha. Assinaturas iniciais:
 
 ```ts
 calcularPeso(itens: Item[], tabela: TabelaPesos): number
-verificarViabilidade(pedidos: Pedido[], capacidade: Capacidade): Viabilidade
-classificarUrgencia(pedido: Pedido, agora: Date, tz: string): Urgencia
+verificarViabilidade(pedidos: Pedido[], capacidade: Capacidade, agora: Date): Viabilidade
+classificarTempo(folga: Folga, cortes: Cortes): Tempo
 proximoEstado(pedido: Pedido, evento: Evento): Resultado<Pedido>
+podeVoltar(pedido: Pedido, agora: Date, janela: Duracao): boolean
 ```
+
+Três correções de assinatura, na revisão de 2026-12-05:
+
+- **`verificarViabilidade` recebe `agora`** (item 4), porque viabilidade é propriedade do
+  **instante**: hora que passou não entrega mais capacidade
+  ([ADR-0002](0002-fila-por-prazo-e-orcamento.md) D2/D3).
+- **`classificarUrgencia(pedido, agora, tz)` estava errada** (item 27): ela não tem como saber se o
+  pedido atrasa olhando **só para ele** — depende da folga do dia, que é propriedade da lista.
+  Passa a receber a **folga já calculada** pela verificação de viabilidade e vira
+  `classificarTempo(folga, cortes)`, o eixo Tempo do
+  [ADR-0003](0003-estados-do-pedido-em-eixos.md) D1.
+- **`podeVoltar` é nova** (item 38): é ela que carrega a janela de rollback, e é **domínio**, não
+  autorização — por isso recebe `agora` por parâmetro, como tudo aqui
+  ([ADR-0009](0009-autorizacao-em-ponto-unico.md) D2).
 
 Esse único hábito elimina a maior fonte de bug de fuso horário que existe, e é a razão pela
 qual o `checkoutMessage.ts` do catálogo formata data ISO quebrando a string em vez de criar
@@ -47,13 +65,20 @@ caminho por HTTP.
 **D4 — Chave de idempotência no input desde já.** Integração automática reenvia — e pedido
 duplicado em floricultura é prejuízo físico, não linha a mais numa tabela.
 
+**A chave é sessão do formulário + hash do conteúdo** (revisão de 2026-12-05, item 25). Mesmo
+conteúdo reenviado devolve o **resultado original**; conteúdo **editado** é tentativa nova. Isso é
+o que permite **corrigir o formulário depois de uma falha** — chave só por sessão travaria a
+segunda tentativa de quem percebeu um erro ao reenviar, e chave só por conteúdo duplicaria dois
+pedidos legítimos e idênticos de clientes diferentes.
+
 **D5 — Formato compatível com o `Pedido` do catálogo**, não compartilhado: `Entrega` como
 união discriminada, dinheiro em centavos inteiros, data ISO `yyyy-mm-dd`. Compatibilidade de
 forma é o que torna a integração futura um mapeamento trivial; package compartilhado hoje
 seria acoplar a um alvo em migração.
 
 **D6 — Nada da integração é construído agora.** O que se constrói é a porta (D3) e a forma
-(D5). Expor é [`escopo-v1.md`](../escopo-v1.md), seção Futuro.
+(D5). Expor é [`escopo-v1.md`](../escopo-v1.md#fora-de-escopo--objetivo-distante), seção
+**Fora de escopo**. (A seção "Futuro", citada até 2026-12-05, nunca existiu nesse doc.)
 
 ## Consequências
 
