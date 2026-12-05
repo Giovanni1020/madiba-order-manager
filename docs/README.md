@@ -4,7 +4,8 @@
 > Em qualquer sessão/janela nova, **comece por aqui.**
 
 > **Status:** Fase 0 (decisões) **concluída** em 2026-11-22 — ADRs 0001–0010 e
-> [escopo-v1.md](escopo-v1.md) fechados. **Sem código de produção ainda.**
+> [escopo-v1.md](escopo-v1.md) fechados. **Sem código de aplicação ainda**; o repositório
+> (<https://github.com/Giovanni1020/madiba-order-manager>) tem só a documentação.
 > **Fase 1 (mockup) em andamento:** mockup navegável publicado em 2026-11-24, primeira rodada
 > de feedback registrada em [feedback-mockup-fase1.md](feedback-mockup-fase1.md).
 > Stack e persistência seguem **em aberto** (futuro ADR-0011).
@@ -18,6 +19,7 @@
 | [feedback-mockup-fase1.md](feedback-mockup-fase1.md) | **Fase 1**: veredito do feedback do mockup, o que ele fechou e o que abriu (inclui o estado `em fila`, pendente de ADR). |
 | [perguntas-de-negocio.md](perguntas-de-negocio.md) | Perguntas para a Bruna e o Edson cuja resposta muda o app, com status e resposta datada. |
 | [contexto-herdado.md](contexto-herdado.md) | O negócio (Madiba Garden), o projeto irmão, e o que este projeto herda ou não. |
+| [decisoes-pendentes.md](decisoes-pendentes.md) | Lista única do que falta o Giovanni decidir, com opções e recomendação, agrupada pela fase que cada item trava. |
 | [modelo-de-pedido.md](modelo-de-pedido.md) | O formato com que o pedido nasce hoje no catálogo (tipos, centavos, adicionais) e as consequências disso aqui. |
 | [discussoes/](discussoes/) | Registros de conversas com a loja: o que foi decidido e o insumo recebido. Começa em [2026-11-20](discussoes/2026-11-20-conversa-sobre-o-app.md). |
 | [branches-e-deploy.md](branches-e-deploy.md) | Estratégia de branches (feature → `main` → `production`) e a regra: **produção só com permissão humana.** |
@@ -43,18 +45,9 @@ ADR novo parte do modelo [`adr/0000-template.md`](adr/0000-template.md). Como um
 
 ## Decisões em aberto
 
-Lista completa, com o que falta decidir em cada uma, em
-[escopo-v1.md § Em aberto](escopo-v1.md#em-aberto): **stack e persistência** (ADR-0011),
-conteúdo da matriz de permissões, imutabilidade após estado terminal, **retenção e
-visibilidade (LGPD, pendente de advogado)**, valor base da capacidade por hora.
-
-Abertas pela Fase 1, em
-[feedback-mockup-fase1.md § Em aberto](feedback-mockup-fase1.md#em-aberto-depois-desta-rodada):
-**estado `em fila`** (ADR próprio, não o 0011 — altera o ADR-0003 D2) e a **faixa numérica de
-`atrasando`** no eixo de tempo.
-
-Fechada pela Fase 1: **pedido sem janela definida** — bandeja fixa no topo da tela do dia,
-peso somado à parte, fora da conta de viabilidade.
+- **Decisões do projeto:** [decisoes-pendentes.md](decisoes-pendentes.md), a lista única, com
+  opções e recomendação, agrupada pela fase que cada item trava.
+- **Perguntas para a loja:** [perguntas-de-negocio.md](perguntas-de-negocio.md).
 
 ## Convenções
 

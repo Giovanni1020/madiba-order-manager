@@ -9,6 +9,17 @@
 > Este doc registra **o que o feedback decidiu** e **o que ele abriu**. Nenhum ADR foi
 > alterado por causa dele — os itens que mexem em decisão aceita estão listados como
 > pendentes de ADR próprio.
+>
+> **Atualização de 2026-11-30 — o destino dos sete itens aceitos mudou.** Eles estão escritos
+> como ajustes **de mockup**, e o mockup **não será refeito**: a Fase 1 cumpriu o propósito dela.
+> Então os sete passam a ser **requisitos da V1** — nota por item, campo "quem entregou",
+> hierarquia de tags, sub-lista de produção, bandeja de pedido sem horário, alternador de tema e
+> auditoria de copy. Quem for implementar a tela lê esta tabela como especificação, não como lista
+> de correções pendentes num protótipo.
+>
+> **E o feedback futuro é esperado como outra coisa.** Esta rodada contestou o **desenho**; as
+> próximas são esperadas como **UI e funcionalidade nova** (por exemplo cuidar das entregas, já
+> planejada), não como nova contestação do desenho aprovado aqui.
 
 ## Veredito dos oito itens
 
@@ -178,18 +189,22 @@ precisa estar legível.
 
 ## Em aberto depois desta rodada
 
-| Tema | O que falta decidir |
+> **Virou ponteiro em 2026-11-30.** A lista do que falta decidir mora num lugar só,
+> [`decisoes-pendentes.md`](decisoes-pendentes.md), para não ter duas versões divergindo — é a
+> mesma objeção que o [ADR-0002](adr/0002-fila-por-prazo-e-orcamento.md) D5 faz à fila persistida.
+
+| O que esta rodada abriu | Onde mora agora |
 |---|---|
-| **Estado `em fila`** | ADR próprio (não 0011). Transição, quem pode fazê-la, e se `recebido` entra na conta de viabilidade. |
-| **Faixa de `atrasando`** | O número que separa `no tempo` de `atrasando`. O ADR-0002 D4 só diz "perto de zero". |
-| **Semente do mockup** | Precisa de uma janela em `atrasando`, senão o estado segue sem revisão da loja. |
-| **Três blocos no topo em dia de pico** | Se colapsar vazios basta, ou se o veredito precisa encolher. |
-| **LGPD** | Telefone e "quem entregou" ampliam os dados em tela; entra na conversa com o advogado. |
+| Estado `em fila` | [`decisoes-pendentes.md`](decisoes-pendentes.md) **item 34** (vira o ADR-0012) |
+| Faixa de `atrasando` | **item 35** — e o item 2 já fechou que o eixo tem 4 valores e que `atrasando` dispara pelo pior de dois sinais |
+| LGPD: mais dado pessoal em tela | **item 15** (retenção) e **item 40**, ponto 5 (dado em tela a cada confirmação) |
+| Semente do mockup com uma janela em `atrasando` | **vencida** — o mockup não será refeito; o bug que ela existia para expor está no item 35 |
+| Três blocos no topo em dia de pico | **vencida como decisão** — virou requisito de UI da V1, junto com os sete itens aceitos |
 
-Itens que já estavam em aberto no [escopo](escopo-v1.md#em-aberto) e que esta rodada **não**
-fechou: valor base da capacidade por hora, matriz de permissões, imutabilidade após estado
-terminal, stack e persistência.
+Os temas que **já** estavam em aberto no escopo e que esta rodada não fechou também moram lá:
+capacidade de partida da hora (**item 11**), matriz de permissões (**item 14**), imutabilidade após
+estado terminal (**item 18**) e stack e persistência (**item 13**).
 
-Itens que esta rodada **fechou**: onde aparece o pedido sem janela definida (bandeja fixa no
-topo, peso somado à parte, fora da conta de viabilidade) — aprovado no mockup e não contestado
-neste feedback.
+Itens que esta rodada **fechou**: onde aparece o pedido sem janela definida (bandeja fixa no topo,
+peso somado à parte, fora da conta de viabilidade) — aprovado no mockup, não contestado neste
+feedback e registrado como fechado no **item 12**.
