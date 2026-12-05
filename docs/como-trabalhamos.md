@@ -40,7 +40,7 @@ as decisões de design. Discussão primeiro, implementação depois.
   precisa. É on-demand: a sessão oferece, a pessoa decide. Skill em `.claude/skills/revisar-doc/`,
   juiz em `.claude/agents/revisor-artefato.md`.
 - Tópicos marcados como "estudar depois" → `matriz-mental.md` (criar quando houver o primeiro).
-- Formato dos cards do Trello: ver [`trello-padrao.md`](trello-padrao.md).
+- Tarefas no GitHub Projects, padrão de issue: ver [`github-projects.md`](github-projects.md).
 
 ## Como usar como contexto em uma janela nova
 
