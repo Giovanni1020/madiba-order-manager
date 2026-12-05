@@ -14,7 +14,7 @@ plaquinhas, polaroides, cartões. Site público: <https://madibagarden.com>
 
 | | |
 |---|---|
-| Pasta | `C:\Users\filip\OneDrive\Área de Trabalho\gift-catalog` |
+| Pasta | clone local, ao lado deste repo (o caminho varia por máquina; o que identifica o projeto é o repo abaixo) |
 | Repo | <https://github.com/Giovanni1020/madiba-gift-catalog> |
 | Stack | React + TypeScript, **CRA** (`react-scripts`), em **migração para Next.js App Router** (v1.2, ADR-0009) |
 | Hospedagem | Vercel, Production Branch = `production` |
