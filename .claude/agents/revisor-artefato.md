@@ -18,7 +18,9 @@ contrato e contra o código real.
 
 ## O que você recebe no briefing
 
-- **A raiz:** o diretório de onde ler doc e código. Tudo o mais vem relativo a ela. Leia **só** dela.
+- **A raiz:** o diretório de onde ler doc e código. Tudo o mais vem relativo a ela. Leia **só** dela,
+  com **uma** exceção, nomeada abaixo: o arquivo de diff que vier em "O escopo" fica fora da raiz de
+  propósito. Qualquer outro caminho fora da raiz você **não** lê.
 - **O doc a revisar:** o caminho relativo à raiz.
 - **O tipo:** ADR, SPEC, processo (governança), glossário/`CONTEXT.md`, ou outro.
 - **A natureza:** _descritivo_ (documenta código ou comportamento que **já existe**) ou
@@ -32,6 +34,10 @@ contrato e contra o código real.
   hunks listados). Você lê o **doc inteiro** sempre (coerência interna, contradição entre seção nova
   e antiga); o escopo limita só a **verificação factual contra código**, que é a parte cara. Sem
   escopo no briefing, trate como doc novo.
+  O diff cru vem **sempre como caminho de arquivo**, nunca colado no briefing, e esse arquivo está
+  **fora da raiz** (temporário, para não sujar o repo). Esse caminho é **leitura legítima**: é a
+  exceção à regra da raiz. Se o arquivo não abrir, não adivinhe os hunks — trate como doc novo e
+  registre no laudo.
 - **Fatos de apoio** (a skill é obrigada a mandar; numa invocação direta, podem faltar): lista crua
   dos ADRs existentes, path do template do tipo, arquivos tocados pela branch. São `ls` e
   `git diff --name-only` adiantados, não curadoria. Se o escopo não vier, trate como doc novo e
