@@ -8,6 +8,9 @@
   capacidade disponível começa **agora**; **D4** passa a ser o eixo Tempo com 4 valores e dois
   sinais de disparo; a consequência do pedido sem janela deixa de estar em aberto (itens 2, 3, 4,
   12 e 30 de [`decisoes-pendentes.md`](../decisoes-pendentes.md), PR #9).
+  2026-12-05: **D3** fixa que pedido em `cadastrado` entra na conta de viabilidade, e que a
+  exclusão é por estado terminal ou já produzido, nunca por falta de conferência (item 34,
+  PR #10).
 
 ## Contexto
 
@@ -68,6 +71,15 @@ bloqueio ([ADR-0001](0001-peso-como-unidade-de-capacidade.md) D6).
 > ter cadastrado nada. **Pedido já pronto também sai da conta** — o peso dele não falta mais ser
 > produzido. Isso muda a assinatura do domínio, que passa a receber `agora`
 > ([ADR-0007](0007-dominio-puro-e-porta-de-ingestao.md) D2).
+
+> **Nota (2026-12-05, item 34).** **Pedido em `cadastrado` entra na conta**, mesmo sem ninguém ter
+> conferido. Capacidade mede **trabalho comprometido**, e o compromisso com a cliente nasce no
+> cadastro: conferir é ato interno da loja e não desfaz promessa nenhuma. Deixar o primeiro
+> estado fora da conta faria a viabilidade mentir — com 23 pedidos não conferidos para as 16h, o
+> teste acima acusaria a folga de um dia vazio. A conta exclui pedido por **estado terminal ou
+> já produzido** (`pronto`, `em rota`, `entregue`, `retirado`, `cancelado`), nunca por falta de
+> conferência. O estado e o nome são do
+> [ADR-0003](0003-estados-do-pedido-em-eixos.md) D8.
 
 **D4 — O eixo Tempo é derivado e nunca é armazenado.** São **quatro valores** — `adiantado`,
 `no tempo`, `atrasando`, `atrasado` ([ADR-0003](0003-estados-do-pedido-em-eixos.md) D1).

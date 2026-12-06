@@ -14,6 +14,10 @@
   de reabertura nos dois pedidos (item 21), o predicado único (item 18) e a tela do item 40.
   O `estadoDesde` grava na mesma transação do evento (item 24). Itens em
   [`decisoes-pendentes.md`](../decisoes-pendentes.md), PR #9.
+  2026-12-05: **D8 é novo** — `em fila` entra na máquina do **D2** e o primeiro estado deixa de
+  se chamar `recebido` e passa a `cadastrado`, porque o nome antigo se lia como "a cliente
+  recebeu" e produzia uma decisão pendente falsa; a nota do **D4** acompanha o nome novo
+  (item 34, PR #10).
 
 ## Contexto
 
@@ -50,8 +54,8 @@ Três problemas aparecem quando isso é um enum único:
 **D2 — A máquina de estados bifurca depois de "pronto"**, conforme `entrega.tipo`:
 
 ```
-recebido ──▶ em produção ──▶ pronto ──┬─[retirada]─▶ retirado
-                                      └─[entrega]──▶ em rota ──▶ entregue
+cadastrado ──▶ em fila ──▶ em produção ──▶ pronto ──┬─[retirada]─▶ retirado
+                                                    └─[entrega]──▶ em rota ──▶ entregue
 
 cancelado: alcançável de qualquer estado anterior a entregue/retirado
 ```
@@ -60,6 +64,9 @@ cancelado: alcançável de qualquer estado anterior a entregue/retirado
 
 **A janela de rollback é o D7**, abaixo: voltar estado é transição nova, não desfazer, e por
 isso a máquina acima não ganha setas de volta.
+
+**O primeiro estado e o `em fila` são o D8**, abaixo: o que cada um significa, por que o nome
+`recebido` saiu, e por que a transição para `em fila` nunca é automática.
 
 **D3 — Pagamento é manual e arbitrário.** Não há integração com provedor nem recebimento
 automático de dados de pagamento. É um campo de três valores que alguém marca. Barato de
@@ -74,7 +81,7 @@ problema limpa a flag; o estado nunca foi perdido.
 > **Nota (2026-12-05).** Esta flag é **manual**: alguém marca. Duas coisas que a rodada de
 > 2026-11-30 encostou nela, e que **não** estão decididas aqui:
 >
-> - **atenção automática por regra**, para pedido parado em `recebido` ao fim do dia — muda a
+> - **atenção automática por regra**, para pedido parado em `cadastrado` ao fim do dia — muda a
 >   natureza deste D4, e está **em decisão** no item 39 de
 >   [`decisoes-pendentes.md`](../decisoes-pendentes.md);
 > - o motivo vem de **lista curta fechada + "outro"**, e o conceito tem **um nome só**,
@@ -137,6 +144,51 @@ rollback, todo erro desses chama um admin.
 9. **A frase "cancelado não volta", nas Consequências, é contradita por este D7** e ganha lá o
    carve-out correspondente. Isto não é regra nova sobre `cancelado` — o ponto 5 já o cobre, porque
    `cancelado` é terminal — é o reparo da contradição que o ponto 5 criou com texto antigo.
+
+**D8 — O primeiro estado chama-se `cadastrado`, e `em fila` fica entre ele e a produção.** O
+mockup da Fase 1 mostrou um estado entre "entrou no sistema" e "sendo montado" (item 8 do
+[`feedback-mockup-fase1.md`](../feedback-mockup-fase1.md)), e a leitura do pedido foi **somar** um
+estado, não substituir nenhum.
+
+1. **O que cada um significa.** `cadastrado` — o pedido entrou no sistema, ninguém conferiu.
+   `em fila` — conferido e aprovado para montar, aguardando a vez. `em produção` — sendo montado
+   agora.
+2. **O corte tem evidência, não só preferência.** No Dia das Mães da semente do mockup, **23 dos
+   30 pedidos** ficavam num único estado. Um estado que contém 77% dos pedidos não informa nada a
+   quem abre a tela num dia de pico, e "ninguém olhou ainda" e "está pronto para a bancada" são
+   situações operacionalmente diferentes.
+3. **`em fila` é estado, não eixo ortogonal.** Ele é sequencial e **bloqueia** a produção: nada
+   vai para a bancada sem passar por ele. É isso que o separa de Pagamento e Atenção (D1), que
+   são ortogonais justamente porque **não** bloqueiam transição nenhuma.
+4. **A transição `cadastrado → em fila` é explícita e manual.** Nunca automática no cadastro —
+   era exatamente isso que o item 8 pedia. Automatizá-la devolveria o estado único de 77% com um
+   nome novo, sem a conferência que o justifica.
+5. **O nome `recebido` saiu, e o motivo precisa ficar gravado**, senão alguém "conserta" de volta.
+   `recebido` é **estruturalmente** ambíguo em PT-BR: o mesmo eixo contém `entregue` e `retirado`,
+   que são "a cliente ficou com o pedido". Posto ao lado deles, `recebido` se lê como o espelho
+   dessa família — *a cliente recebeu* — e quem lê assim conclui, com razão, que o estado não
+   consome capacidade futura. A ambiguidade **já custou** uma decisão pendente falsa (item 34
+   perguntava se `recebido` consome capacidade) e uma seção inteira de doc. `cadastrado` é a
+   palavra que o repositório **já usa** para esse instante: o
+   [ADR-0005](0005-identidade-do-pedido.md) D2 diz que `DDMM` é a data do **cadastro**. Dois
+   documentos param de ter dois nomes para o mesmo momento (Giovanni, 2026-12-05).
+6. **`cadastrado` consome capacidade.** Capacidade mede **trabalho comprometido**, e o
+   compromisso com a cliente nasce no **cadastro**; conferir é ato interno da loja e não desfaz
+   promessa nenhuma. Se o primeiro estado ficasse fora da conta, a viabilidade mentiria: com 23
+   pedidos não conferidos para as 16h, o sistema aceitaria mais um para as 16h com a folga de um
+   dia vazio. A regra fica gravada onde a aritmética vive, no
+   [ADR-0002](0002-fila-por-prazo-e-orcamento.md) D3 — não aqui — porque capacidade partida em
+   dois documentos é a mesma falha que o D5 daquele ADR recusa.
+7. **Quem pode conferir não se decide aqui.** É **uma linha nova na tabela ação × papel**, que o
+   [ADR-0009](0009-autorizacao-em-ponto-unico.md) D3 defere de propósito e que vive no item 14 de
+   [`decisoes-pendentes.md`](../decisoes-pendentes.md). Decidir um papel dentro de um ADR de
+   estados colocaria uma linha da matriz fora da matriz. O que **este** ADR fixa é que a
+   transição passa por `pode()` como qualquer outra, e que ela **não** é do mesmo tipo que
+   `em fila → em produção`: conferir é ato de **aprovação**, avançar é ato de **produção**.
+8. **Isto reposiciona o item 39.** Com `em fila` existindo, `cadastrado` passa a significar
+   precisamente *"ninguém conferiu"*, e a atenção automática que o item 39 discute pendura na
+   **ausência da transição `cadastrado → em fila`**, não em "parado em `cadastrado`" genérico. Os
+   dois itens são o mesmo sintoma visto duas vezes; decidir um sem o outro produz duas regras.
 
 ## Consequências
 

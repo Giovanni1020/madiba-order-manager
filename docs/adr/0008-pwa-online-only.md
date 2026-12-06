@@ -48,7 +48,7 @@ catálogo — `docs/aparelhos-suportados.md` lá — reaproveitada, não reescri
   do iFood — **detalhes do pedido** e, abaixo, **confirmar / cancelar**, num layout em que é
   **preciso rolar** para alcançar o botão. **Não é política nova**, é a forma do D5, e por isso
   entra como **spec de tela**, não como ADR. Cinco coisas que o desenho respeita:
-    1. **Só nas transições caras.** As baratas (`recebido → em fila → em produção → pronto`)
+    1. **Só nas transições caras.** As baratas (`cadastrado → em fila → em produção → pronto`)
        continuam com **um toque**, porque a janela de rollback
        ([ADR-0003](0003-estados-do-pedido-em-eixos.md) D7) já as cobre. Gate em toda transição
        deixaria o app mais lento que a parede de papel que ele substitui — e D5 descreve o uso
