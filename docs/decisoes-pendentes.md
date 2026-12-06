@@ -588,25 +588,49 @@ _Recomendação:_ qualquer item do catálogo. Os que não têm montagem pesam ze
 
 _Resposta:_
 
-**34. ⏳ A transição para o estado `em fila`, e se `recebido` consome capacidade**
+**34. ✅ A transição para o estado `em fila`, e se o primeiro estado consome capacidade**
 
 _Onde:_ [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) D2, que está **aceito**. Migra do
 [feedback-mockup-fase1.md](feedback-mockup-fase1.md) § *Em fila*.
 
-_O problema:_ o mockup mostra um estado `em fila` entre `recebido` e `em produção`, e o ADR-0003 D2
-não tem esse estado. Como ele **altera um ADR aceito**, vira **ADR próprio** — número **0012**, já
-que o 0011 está reservado para stack e persistência (item 13).
+_O problema:_ o mockup mostra um estado `em fila` entre o primeiro estado e `em produção`, e o
+ADR-0003 D2 não tem esse estado.
 
-_Falta decidir:_ a transição `recebido → em fila`, **quem** pode fazê-la
-([ADR-0009](adr/0009-autorizacao-em-ponto-unico.md)) e se **`recebido` consome capacidade** — esta
-última conversa agora com o item 4 (pronto e hora passada não contam) e com o item 39 (pedido
-parado em `recebido`).
+> **Correção (2026-12-05).** Este item dizia que a mudança **vira ADR próprio, número 0012**,
+> "porque altera um ADR aceito". **Estava errado**, e o mesmo erro estava no
+> [`feedback-mockup-fase1.md`](feedback-mockup-fase1.md) § *Em fila*. A regra de
+> [`adr/README.md`](adr/README.md) tem **duas** condições, não uma: ADR aceito vira ADR novo
+> apenas quando existe **código na `main`** implementando a decisão alterada — e, sem código
+> nenhum no repositório, ela diz explicitamente que o ADR é **editado no lugar**. "Está aceito"
+> é verdade dos dez ADRs, então seria gatilho que nunca fecha. O **0012 segue livre**.
 
-_Recomendação:_ escrever o ADR-0012 a partir de [`adr/0000-template.md`](adr/0000-template.md),
-seguindo a regra de *como um ADR muda* de [`adr/README.md`](adr/README.md) e **declarando** a
-alteração do ADR-0003 D2.
+_Falta decidir:_ a transição para `em fila`, **quem** pode fazê-la
+([ADR-0009](adr/0009-autorizacao-em-ponto-unico.md)) e se o primeiro estado **consome
+capacidade** — esta última conversa com o item 4 (pronto e hora passada não contam) e com o
+item 39 (pedido parado antes da conferência).
 
-_Resposta:_
+_Resposta:_ decidido em 2026-12-05, no **[ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) D8**,
+editado no lugar (PR #10). Quatro coisas, e uma delas não estava na pergunta:
+
+1. **`em fila` entra na máquina do D2**, entre o primeiro estado e `em produção`, e **é estado,
+   não eixo ortogonal**: ele é sequencial e **bloqueia** a produção, que é exatamente o que
+   Pagamento e Atenção não fazem.
+2. **A transição é explícita e manual**, nunca automática no cadastro — era o que o item 8 do
+   feedback pedia. Automatizá-la devolveria o estado único de 77% dos pedidos com nome novo.
+3. **O estado `recebido` foi renomeado para `cadastrado`** (Giovanni, 2026-12-05). Isto não estava
+   na pergunta: a própria dúvida "o primeiro estado consome capacidade?" **era sintoma do nome**.
+   `recebido`, posto no mesmo eixo que `entregue` e `retirado`, se lê como *a cliente recebeu* —
+   e pedido já entregue, de fato, não consome capacidade futura. O nome produzia a dúvida.
+   `cadastrado` é a palavra que o [ADR-0005](adr/0005-identidade-do-pedido.md) D2 já usa para esse
+   instante ("`DDMM` é a data do **cadastro**").
+4. **`cadastrado` consome capacidade**, porque capacidade mede trabalho **comprometido** e o
+   compromisso nasce no cadastro. Gravado no
+   [ADR-0002](adr/0002-fila-por-prazo-e-orcamento.md) D3, onde a aritmética vive, e **não** no ADR
+   de estados — capacidade partida em dois documentos é a falha que o D5 daquele ADR recusa.
+
+**Quem pode conferir segue aberto, de propósito:** é linha nova na tabela ação × papel do
+**item 14**, que o [ADR-0009](adr/0009-autorizacao-em-ponto-unico.md) D3 defere. O D8 fixa só que
+conferir é ato de **aprovação**, de tipo diferente de avançar produção.
 
 **36. ⏳ Busca de pedido por nome e por final de telefone**
 
@@ -682,12 +706,19 @@ não um estado.
    linha "voltar estado dentro da janela" passa a incluir **escolher o destino** quando a origem
    é um cancelamento.
 
-**39. ⏳ Pedido parado em `recebido`: a atenção vira automática?**
+**39. ⏳ Pedido parado em `cadastrado`: a atenção vira automática?**
 
 _Onde:_ [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) D4, onde a flag de atenção é **manual**
 ("flag + motivo" que alguém marca). Aberto pela resposta do item 15.
 
-_O problema:_ um pedido **nunca** deve ficar abandonado em `recebido`. Isso não é questão de
+> **Vínculo com o item 34 (2026-12-05).** Os dois são **o mesmo sintoma visto duas vezes**, e isso
+> não estava escrito em lugar nenhum. Com o `em fila` do
+> [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) D8, `cadastrado` passa a significar
+> precisamente *"ninguém conferiu"*, então a atenção automática pendura na **ausência da
+> transição `cadastrado → em fila`**, não em "parado em `cadastrado`" genérico. **Não decida este
+> item sem reler o 34**, sob pena de duas regras para um sintoma.
+
+_O problema:_ um pedido **nunca** deve ficar abandonado em `cadastrado`. Isso não é questão de
 retenção, é **erro do usuário**, e o sistema tem de avisar — a ideia é movê-lo para "precisa de
 atenção" ao fim do dia. Atenção **automática por regra** é coisa nova: muda a natureza do D4.
 
@@ -696,7 +727,7 @@ a **retenção de segundo nível**: pedido sem estado terminal nunca é alcança
 dias do item 15, então precisa de um corte por idade próprio.
 
 _Recomendação:_ mesmo eixo Atenção, com motivo vindo da lista fechada do item 23 ("parado em
-`recebido`"), limpo por quem avançar o pedido; e um corte de idade separado para pedido que nunca
+`cadastrado`"), limpo por quem avançar o pedido; e um corte de idade separado para pedido que nunca
 chegou a estado terminal.
 
 _Resposta:_
@@ -716,7 +747,7 @@ política nova**: é a forma concreta do D5, então entra como **spec de tela**,
 Consequências do ADR-0008 — **não vira ADR**. Cinco coisas a respeitar no desenho:
 
 1. **Só nas transições caras** — `entregue`, `retirado` e `cancelado`. As baratas
-   (`recebido → em fila → em produção → pronto`) continuam com **um toque**, porque a janela do
+   (`cadastrado → em fila → em produção → pronto`) continuam com **um toque**, porque a janela do
    item 38 já as cobre. Gate em toda transição deixa o app mais lento que a parede de papel que ele
    substitui, e o ADR-0008 D5 descreve o uso real: de pé, uma mão, segurando flores. **O gate e a
    janela são o mesmo mecanismo por dois lados.**

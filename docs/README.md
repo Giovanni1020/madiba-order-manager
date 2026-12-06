@@ -16,7 +16,7 @@
 |---|---|
 | [como-trabalhamos.md](como-trabalhamos.md) | Papel do Claude + dinâmica de trabalho (Grill Me, PT-BR, economia de contexto, governança). **Leia antes de pedir código.** |
 | [escopo-v1.md](escopo-v1.md) | **Escopo da v1**: objetivo, critério, o que está dentro/fora, as 6 fases, prazo declarado e o que segue em aberto. |
-| [feedback-mockup-fase1.md](feedback-mockup-fase1.md) | **Fase 1**: veredito do feedback do mockup, o que ele fechou e o que abriu (inclui o estado `em fila`, pendente de ADR). |
+| [feedback-mockup-fase1.md](feedback-mockup-fase1.md) | **Fase 1**: veredito do feedback do mockup, o que ele fechou e o que abriu (o estado `em fila` que ele abriu foi decidido no ADR-0003 D8). |
 | [perguntas-de-negocio.md](perguntas-de-negocio.md) | Perguntas para a Bruna e o Edson cuja resposta muda o app, com status e resposta datada. |
 | [contexto-herdado.md](contexto-herdado.md) | O negócio (Madiba Garden), o projeto irmão, e o que este projeto herda ou não. |
 | [decisoes-pendentes.md](decisoes-pendentes.md) | Lista única do que falta o Giovanni decidir, com opções e recomendação, agrupada pela fase que cada item trava. |
@@ -34,7 +34,7 @@ ADR novo parte do modelo [`adr/0000-template.md`](adr/0000-template.md). Como um
 |---|---|
 | [0001](adr/0001-peso-como-unidade-de-capacidade.md) | **Peso** mede só tempo e esforço de produção; é atributo da **montagem**; o que a gestão ajusta é a **capacidade da hora**; limite **soft** (avisa, não bloqueia). |
 | [0002](adr/0002-fila-por-prazo-e-orcamento.md) | Fila por **prazo** (EDF, janela de 1h); capacidade como **fluxo acumulado**; viabilidade por janela; urgência **derivada**; tela do dia **hora a hora**. |
-| [0003](adr/0003-estados-do-pedido-em-eixos.md) | Estado, **pagamento**, **atenção** e **tempo** são **eixos ortogonais**, não um enum; a máquina bifurca em retirada × entrega. |
+| [0003](adr/0003-estados-do-pedido-em-eixos.md) | Estado, **pagamento**, **atenção** e **tempo** são **eixos ortogonais**, não um enum; a máquina bifurca em retirada × entrega. Inclui a janela de rollback (D7) e o `em fila` com o primeiro estado chamado `cadastrado` (D8). |
 | [0004](adr/0004-registro-e-auditoria.md) | Estado atual + **auditoria append-only** com eventos **semânticos**; auditar desde o primeiro insert; tela de log. |
 | [0005](adr/0005-identidade-do-pedido.md) | **UUID** interno + código humano **`DDMM-NN`** com reinício diário. |
 | [0006](adr/0006-congelamento-de-preco-e-peso.md) | **Preço e peso congelados** no pedido: o pedido é registro histórico. |

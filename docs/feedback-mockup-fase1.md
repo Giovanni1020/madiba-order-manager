@@ -32,7 +32,7 @@
 | 5 | Em produção no topo da lista | **Aceito** (dentro da hora) | Ordenação por estado **dentro** da janela; ver § Por que isso não quebra o EDF. |
 | 6 | Sub-lista de em produção acima das horas | **Aceito** | Bloco próprio no topo; blocos vazios não aparecem. |
 | 7 | `atrasando` com amarelo mais visual | **Aceito, mas o pedido expôs um bug** | Ver § O eixo de tempo que o mockup não mostrou. |
-| 8 | Pedido não entrar automaticamente como `recebido` | **Pendente de ADR** | Estado novo `em fila`; ver § Em fila. |
+| 8 | Pedido não entrar automaticamente como `recebido` | **Aceito** — [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) D8 (2026-12-05) | Estado novo `em fila`, e `recebido` virou `cadastrado`; ver § Em fila. |
 
 ## O eixo de tempo que o mockup não mostrou
 
@@ -122,6 +122,21 @@ Um pedido em `recebido` (não conferido) **já consome capacidade** na conta de 
 ADR-0002 D3? Hoje consome, porque tem prazo. Se `em fila` é que significa "aprovado para
 montar", existe um argumento para `recebido` ficar fora da conta — e um argumento contrário,
 de que o trabalho existe independente de alguém ter conferido. **A decidir no ADR**, não aqui.
+
+> **Desfecho (2026-12-05, item 34).** Decidido no
+> [ADR-0003](adr/0003-estados-do-pedido-em-eixos.md) **D8**. O texto desta seção fica como foi
+> escrito, porque é registro datado da rodada de feedback — mas **três coisas dele mudaram**:
+>
+> 1. **Não virou ADR próprio.** A seção diz "vira ADR próprio, porque altera um ADR aceito", e
+>    isso perdeu uma condição da regra de [`adr/README.md`](adr/README.md): ADR aceito só vira
+>    ADR novo quando há **código na `main`** implementando a decisão alterada. Sem código, edita
+>    no lugar. O ADR-0003 foi editado, e o **0012 segue livre**.
+> 2. **O estado `recebido` passou a `cadastrado`.** Todo `recebido` desta seção — inclusive no
+>    diagrama e na tabela de ênfase visual abaixo — é o estado hoje chamado `cadastrado`. O nome
+>    saiu porque, no mesmo eixo de `entregue` e `retirado`, ele se lia como *a cliente recebeu*.
+> 3. **A pergunta aberta acima não era pergunta de negócio**, era o nome: `cadastrado` **consome**
+>    capacidade ([ADR-0002](adr/0002-fila-por-prazo-e-orcamento.md) D3), porque capacidade mede
+>    trabalho comprometido e o compromisso nasce no cadastro.
 
 ## Por que o item 5 não quebra o EDF
 
